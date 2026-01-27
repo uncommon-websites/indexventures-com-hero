@@ -8,89 +8,101 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #EFEFE9;
-            color: #1a1a1a;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bone': '#EFEEE9',
+                        'brand-red': '#E84A27',
+                        'text-primary': '#1A1A1A',
+                        'text-secondary': '#4A4A4A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
         }
-        .font-serif-custom {
-            font-family: 'Playfair Display', serif;
-        }
-    </style>
+    </script>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-bone text-text-primary min-h-screen flex flex-col antialiased">
 
     <!-- Navigation -->
-    <header class="w-full px-6 py-8 md:px-12 md:py-10 flex justify-between items-start">
+    <header class="w-full px-6 py-8 md:px-12 lg:px-16 flex justify-between items-start md:items-center">
         <!-- Logo -->
-        <div class="flex-shrink-0">
-            <svg width="40" height="32" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect y="0" width="28" height="4" fill="#EF443B"/>
-                <rect y="9" width="40" height="4" fill="#EF443B"/>
-                <rect y="18" width="34" height="4" fill="#EF443B"/>
-                <rect y="27" width="28" height="4" fill="#EF443B"/>
+        <a href="#" class="block group">
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect y="0" width="24" height="4" fill="#E84A27"/>
+                <rect y="9" width="36" height="4" fill="#E84A27"/>
+                <rect y="18" width="24" height="4" fill="#E84A27"/>
             </svg>
-        </div>
+        </a>
 
-        <!-- Menu & Search -->
-        <div class="flex items-center gap-8 md:gap-10">
-            <nav class="hidden md:flex gap-8 text-[15px] font-normal text-gray-700 tracking-wide">
-                <a href="#" class="hover:text-black transition-colors">Team</a>
-                <a href="#" class="hover:text-black transition-colors">Philosophy</a>
-                <a href="#" class="hover:text-black transition-colors">Companies</a>
-                <a href="#" class="hover:text-black transition-colors">Perspectives</a>
-                <a href="#" class="hover:text-black transition-colors">Resources</a>
-            </nav>
-            <button class="text-gray-700 hover:text-black">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-[15px] font-normal text-text-secondary tracking-wide">
+            <a href="#" class="hover:text-text-primary transition-colors">Team</a>
+            <a href="#" class="hover:text-text-primary transition-colors">Philosophy</a>
+            <a href="#" class="hover:text-text-primary transition-colors">Companies</a>
+            <a href="#" class="hover:text-text-primary transition-colors">Perspectives</a>
+            <a href="#" class="hover:text-text-primary transition-colors">Resources</a>
+            <button class="ml-2 hover:text-text-primary transition-colors" aria-label="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </button>
-        </div>
+        </nav>
+        
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-text-primary pt-1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
     </header>
 
     <!-- Hero Content -->
-    <main class="flex-grow flex flex-col justify-between">
-        <!-- Text Section -->
-        <div class="px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-32 max-w-7xl">
-            <h1 class="font-serif-custom text-[3.5rem] leading-[1.1] md:text-[5.5rem] md:leading-[1.1] text-[#1a1a1a]">
-                We invest in <span class="italic font-normal">who you are</span>,<br>
-                not just what you do.
-            </h1>
-        </div>
-
-        <!-- Image Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full h-[600px] md:h-[700px]">
-            <!-- Image 1: Woman on Red -->
-            <div class="relative w-full h-full overflow-hidden group">
-                <img src="https://placehold.co/600x900/b91c1c/e5e5e5?text=+" alt="Woman portrait" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                <!-- Overlay to mimic the photo style slightly -->
-                <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/10"></div>
-                <!-- Small icon in bottom left corner like screenshot -->
-                <div class="absolute bottom-4 left-4 text-white/50">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
-                        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.352-.272-2.636-.759-3.808a.75.75 0 00-.772-.515 11.209 11.209 0 01-7.703-3.258zM12 4.004c2.512 0 4.86-1.09 6.663-2.855a9.759 9.759 0 01.587 2.536 12.75 12.75 0 01-7.25 12.065 12.75 12.75 0 01-7.25-12.065c0-.89.105-1.75.3-2.576A9.21 9.21 0 0112 4.004z" clip-rule="evenodd" />
-                    </svg>
-                </div>
-            </div>
-
-            <!-- Image 2: Man on White -->
-            <div class="relative w-full h-full overflow-hidden group">
-                <img src="https://placehold.co/600x900/f9fafb/374151?text=+" alt="Man at table" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-
-            <!-- Image 3: Man on Gray -->
-            <div class="relative w-full h-full overflow-hidden group">
-                <img src="https://placehold.co/600x900/d1d5db/1f2937?text=+" alt="Man on blocks" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-
-            <!-- Image 4: Dark Background -->
-            <div class="relative w-full h-full overflow-hidden group">
-                <img src="https://placehold.co/600x900/1f2937/9ca3af?text=+" alt="Portrait dark" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-        </div>
+    <main class="flex-grow px-6 md:px-12 lg:px-16 pt-16 pb-24 md:pt-28 md:pb-36">
+        <h1 class="font-serif text-[2.75rem] leading-[1.15] md:text-[4.5rem] lg:text-[5.5rem] text-text-primary max-w-6xl">
+            We invest in <span class="italic font-normal">who you are</span>,<br>
+            not just what you do.
+        </h1>
     </main>
+
+    <!-- Image Grid -->
+    <section class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Image 1: Man in suit (Light bg) -->
+        <div class="relative aspect-[3/4] lg:aspect-[0.85] w-full group overflow-hidden bg-gray-100">
+            <img src="https://placehold.co/600x800/F5F5F5/CCCCCC?text=Man+in+Suit" alt="Man in suit" class="w-full h-full object-cover opacity-90 mix-blend-multiply">
+            <!-- Shield Icon Overlay -->
+            <div class="absolute bottom-5 left-5 text-gray-400">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Image 2: Man in green shirt (Light bg) -->
+        <div class="relative aspect-[3/4] lg:aspect-[0.85] w-full overflow-hidden bg-gray-100">
+            <img src="https://placehold.co/600x800/EAEAEA/BBBBBB?text=Man+on+Blocks" alt="Man sitting" class="w-full h-full object-cover opacity-90 mix-blend-multiply">
+        </div>
+
+        <!-- Image 3: Portrait (Dark bg) -->
+        <div class="relative aspect-[3/4] lg:aspect-[0.85] w-full overflow-hidden bg-gray-800">
+            <img src="https://placehold.co/600x800/2C3539/666666?text=Portrait+Dark" alt="Portrait dark" class="w-full h-full object-cover opacity-80">
+        </div>
+
+        <!-- Image 4: Outdoors (Natural) -->
+        <div class="relative aspect-[3/4] lg:aspect-[0.85] w-full overflow-hidden bg-stone-700">
+            <img src="https://placehold.co/600x800/5C5346/999999?text=Outdoors" alt="Outdoors" class="w-full h-full object-cover opacity-80">
+        </div>
+    </section>
 
 </body>
 </html>
